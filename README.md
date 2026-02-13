@@ -1,12 +1,14 @@
-# 🚀 ANR PVT LTD - Premium Software Solutions Website
+# 🚀 ANR PVT LTD - Full-Stack Web Application
 
 <div align="center">
 
 ![React](https://img.shields.io/badge/React-19.2.0-61dafb?style=for-the-badge&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-7.2.4-646cff?style=for-the-badge&logo=vite)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js)
+![Express](https://img.shields.io/badge/Express-4.18-000000?style=for-the-badge&logo=express)
 ![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)
 
-**A modern, premium website showcasing ANR PVT LTD's software solutions and services**
+**A modern, full-stack application for ANR PVT LTD's software solutions and services**
 
 [Live Demo](#) | [Documentation](#features) | [Report Bug](https://github.com/anrpvtltd/ANR-Pvt-Ltd/issues)
 
@@ -19,209 +21,76 @@
 - [About](#about)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Development](#development)
-- [Build & Deployment](#build--deployment)
 - [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Development](#development)
+- [API Documentation](#api-documentation)
+- [Deployment](#deployment)
+- [Email Configuration](#email-configuration)
 - [Contributing](#contributing)
-- [License](#license)
 
 ---
 
 ## 🎯 About
 
-ANR PVT LTD is a premium software solutions company offering cutting-edge services including:
+ANR PVT LTD is a premium software solutions company offering cutting-edge services. This repository contains a **full-stack web application** with:
 
-- **Custom Software Development** - Tailor-made solutions for your business
-- **Mobile App Development** - Native and cross-platform applications
-- **Cloud Solutions** - Scalable infrastructure and management
-- **AI & Machine Learning** - Intelligent automation and insights
-- **Cybersecurity & VAPT** - Comprehensive security assessments
-- **Digital Forensics** - Investigation and evidence recovery
-- **IT Consulting & Audit** - Strategic planning and compliance
-- **Blockchain Solutions** - Decentralized technologies
+- **Frontend**: Modern React + Vite UI with premium design
+- **Backend**: RESTful API with Express.js, email integration, and file uploads
 
-This website is built with **React + Vite** for optimal performance and modern user experience.
+### **Services Offered:**
+- Custom Software Development
+- Mobile App Development  
+- Cloud Solutions
+- AI & Machine Learning
+- Cybersecurity & VAPT
+- Digital Forensics
+- IT Consulting & Audit
+- Blockchain Solutions
 
 ---
 
 ## ✨ Features
 
-### **Design & UI**
-- 🎨 **Premium Dark Theme** - Modern slate color palette
-- 💎 **Glassmorphism Effects** - Frosted glass UI components
-- 🌈 **Gradient Accents** - Eye-catching visual elements
-- ✨ **Smooth Animations** - Fade-ins, floats, and transforms
-- 📱 **Fully Responsive** - Mobile, tablet, and desktop optimized
-- 🎯 **Interactive Elements** - Mouse-tracking hover effects
+### **Frontend Features**
+- 🎨 Premium dark theme with glassmorphism effects
+- 📱 Fully responsive design (mobile, tablet, desktop)
+- ⚡ Lightning-fast performance with Vite
+- ✨ Smooth animations and transitions
+- 🎯 Interactive UI elements
+- 📧 **Contact form** with real-time validation
+- 💼 **Job applications** with resume upload
+- 📬 **Newsletter subscription**
 
-### **Sections**
-- 🏠 **Hero Section** - Compelling introduction with CTAs
-- 💼 **Services** - 8 service offerings with detailed descriptions
-- 📊 **Process** - 4-step workflow visualization
-- 🏢 **About** - Company information and values
-- 🎨 **Portfolio** - 13 projects across 4 categories (filterable)
-- 💼 **Careers** - Job listings with application modal
-- 💬 **Testimonials** - Client reviews and feedback
-- 📧 **Contact** - Contact form with validation
-- 🔗 **Footer** - Newsletter, links, and social media
-
-### **Technical Features**
-- ⚡ **Fast Build** - Vite's lightning-fast HMR
-- 🎯 **SEO Optimized** - Meta tags and semantic HTML
-- ♿ **Accessible** - ARIA labels and keyboard navigation
-- 🔧 **ESLint** - Code quality enforcement
-- 📦 **Modular Components** - Reusable and maintainable
+### **Backend Features**
+- 🔒 Secure REST API with Helmet & CORS
+- 📧 **Email integration** (Nodemailer + SMTP)
+- 📤 **File upload** handling (Multer)
+- ✅ Input validation (express-validator)
+- ⏱️ Rate limiting for API protection
+- 📨 Beautiful HTML email templates
+- 🔔 Admin notifications for all submissions
 
 ---
 
 ## 🛠️ Tech Stack
 
+### **Frontend**
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| **React** | 19.2.0 | UI Library |
-| **Vite** | 7.2.4 | Build Tool & Dev Server |
-| **ESLint** | 9.39.1 | Code Linting |
-| **CSS3** | - | Styling |
-| **Google Fonts** | - | Typography (Inter) |
+| React | 19.2.0 | UI Library |
+| Vite | 7.2.4 | Build Tool & Dev Server |
+| CSS3 | - | Styling |
 
----
-
-## 📦 Prerequisites
-
-Before you begin, ensure you have the following installed:
-
-- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
-- **npm** (v9 or higher) - Comes with Node.js
-- **Git** - [Download](https://git-scm.com/)
-
-Check your versions:
-```bash
-node --version  # Should be v18+
-npm --version   # Should be v9+
-git --version
-```
-
----
-
-## 🚀 Installation
-
-### **Step 1: Clone the Repository**
-
-```bash
-git clone git@github-company:anrpvtltd/ANR-Pvt-Ltd.git
-# or
-git clone https://github.com/anrpvtltd/ANR-Pvt-Ltd.git
-
-cd ANR-Pvt-Ltd
-```
-
-### **Step 2: Install Dependencies**
-
-```bash
-npm install
-```
-
-This will install all required packages listed in `package.json`.
-
----
-
-## 💻 Development
-
-### **Start Development Server**
-
-```bash
-npm run dev
-```
-
-This will start the Vite development server:
-- **Local URL**: http://localhost:5173/
-- **Network URL**: Available if you use `--host` flag
-
-The page will automatically reload when you make changes. ✨
-
-### **Available Scripts**
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint |
-
----
-
-## 🏗️ Build & Deployment
-
-### **Step 1: Build for Production**
-
-```bash
-npm run build
-```
-
-This creates an optimized production build in the `dist/` folder.
-
-### **Step 2: Test Production Build Locally**
-
-```bash
-npm run preview
-```
-
-This serves the production build at http://localhost:4173/
-
-### **Step 3: Deploy**
-
-You can deploy the `dist/` folder to any static hosting service:
-
-#### **Option 1: Vercel (Recommended)** ⚡
-
-1. Install Vercel CLI:
-   ```bash
-   npm install -g vercel
-   ```
-
-2. Deploy:
-   ```bash
-   vercel
-   ```
-
-#### **Option 2: Netlify** 🌐
-
-1. Install Netlify CLI:
-   ```bash
-   npm install -g netlify-cli
-   ```
-
-2. Deploy:
-   ```bash
-   netlify deploy --prod
-   ```
-
-#### **Option 3: GitHub Pages** 📄
-
-1. Add to `package.json`:
-   ```json
-   "homepage": "https://anrpvtltd.github.io/ANR-Pvt-Ltd",
-   "scripts": {
-     "predeploy": "npm run build",
-     "deploy": "gh-pages -d dist"
-   }
-   ```
-
-2. Install gh-pages:
-   ```bash
-   npm install --save-dev gh-pages
-   ```
-
-3. Deploy:
-   ```bash
-   npm run deploy
-   ```
-
-#### **Option 4: Traditional Hosting** 🖥️
-
-Upload the contents of `dist/` folder to your web server (Apache, Nginx, etc.)
+### **Backend**
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Node.js | 18+ | Runtime |
+| Express | 4.18.2 | Web Framework |
+| Nodemailer | 6.9.7 | Email Service |
+| Multer | 1.4.5 | File Upload |
+| Helmet | 7.1.0 | Security |
+| express-validator | 7.0.1 | Validation |
 
 ---
 
@@ -229,120 +98,323 @@ Upload the contents of `dist/` folder to your web server (Apache, Nginx, etc.)
 
 ```
 ANR-Pvt-Ltd/
-├── public/                 # Static assets
-│   └── vite.svg           # Favicon
-├── src/
-│   ├── assets/            # Images, icons, etc.
-│   ├── components/        # React components
-│   │   ├── Navbar.jsx
-│   │   ├── Navbar.css
-│   │   ├── Hero.jsx
-│   │   ├── Hero.css
-│   │   ├── Services.jsx
-│   │   ├── Services.css
-│   │   ├── Process.jsx
-│   │   ├── Process.css
-│   │   ├── About.jsx
-│   │   ├── About.css
-│   │   ├── Portfolio.jsx
-│   │   ├── Portfolio.css
-│   │   ├── Careers.jsx
-│   │   ├── Careers.css
-│   │   ├── Testimonials.jsx
-│   │   ├── Testimonials.css
-│   │   ├── Contact.jsx
-│   │   ├── Contact.css
-│   │   ├── Footer.jsx
-│   │   └── Footer.css
-│   ├── App.jsx            # Main app component
-│   ├── App.css            # App styles
-│   ├── main.jsx           # Entry point
-│   └── index.css          # Global styles & design tokens
-├── .gitignore             # Git ignore rules
-├── eslint.config.js       # ESLint configuration
-├── index.html             # HTML template
-├── package.json           # Dependencies & scripts
-├── package-lock.json      # Dependency lock file
-├── vite.config.js         # Vite configuration
-└── README.md              # This file
-
+├── frontend/                  # React + Vite Application
+│   ├── src/
+│   │   ├── components/        # React components
+│   │   │   ├── Contact.jsx    # ✅ API integrated
+│   │   │   ├── Careers.jsx    # ✅ API + file upload
+│   │   │   ├── Footer.jsx     # ✅ Newsletter API
+│   │   │   └── ...
+│   │   ├── services/
+│   │   │   └── api.service.js # API communication layer
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   ├── .env                   # Frontend config
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/                   # Express.js API Server
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── email.config.js    # Nodemailer setup
+│   │   │   └── upload.config.js   # Multer config
+│   │   ├── controllers/
+│   │   │   ├── contact.controller.js
+│   │   │   ├── career.controller.js
+│   │   │   └── newsletter.controller.js
+│   │   ├── routes/
+│   │   │   ├── contact.routes.js
+│   │   │   ├── career.routes.js
+│   │   │   └── newsletter.routes.js
+│   │   ├── utils/
+│   │   │   └── validator.js
+│   │   └── uploads/           # Resume storage
+│   ├── .env                   # Backend config (NOT in Git)
+│   ├── .env.example           # Template
+│   ├── package.json
+│   ├── server.js              # Entry point
+│   └── README.md              # Backend docs
+│
+├── .gitignore                 # Git ignore rules
+├── README.md                  # This file
+├── CONFIRMATION.md            # Upload verification
+├── REMAINING.md               # Deployment roadmap
+└── EMAIL_SETUP.md             # Email configuration guide
 ```
 
 ---
 
-## 🎨 Design System
+## 🚀 Getting Started
 
-### **Color Palette**
+### **Prerequisites**
 
-```css
---bg-color: #020617;        /* Slate 950 */
---surface-color: #0f172a;   /* Slate 900 */
---primary-color: #3b82f6;   /* Blue 500 */
---accent-color: #8b5cf6;    /* Violet 500 */
---text-primary: #f8fafc;    /* Slate 50 */
---text-secondary: #94a3b8;  /* Slate 400 */
+- **Node.js** v18+ ([Download](https://nodejs.org/))
+- **npm** v9+
+- **Git** ([Download](https://git-scm.com/))
+- **Gmail account** (for email functionality)
+
+### **Installation**
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/anrpvtltd/ANR-Pvt-Ltd.git
+   cd ANR-Pvt-Ltd
+   ```
+
+2. **Install Frontend dependencies**:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+3. **Install Backend dependencies**:
+   ```bash
+   cd ../backend
+   npm install
+   ```
+
+4. **Configure Email** (See [EMAIL_SETUP.md](EMAIL_SETUP.md)):
+   ```bash
+   # Edit backend/.env
+   EMAIL_USER=your-email@gmail.com
+   EMAIL_PASSWORD=your-app-password
+   ADMIN_EMAIL=info@anrpvtltd.com
+   ```
+
+---
+
+## 💻 Development
+
+### **Start Both Servers**
+
+**Terminal 1 - Backend**:
+```bash
+cd backend
+npm run dev
+# Runs on http://localhost:5000
 ```
 
-### **Typography**
+**Terminal 2 - Frontend**:
+```bash
+cd frontend
+npm run dev
+# Runs on http://localhost:5173
+```
 
-- **Font Family**: Inter (Google Fonts)
-- **Heading Sizes**: 3.5rem → 1.25rem
-- **Body Size**: 1rem (16px)
+### **Access the Application**
+
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:5000/api
+- **Health Check**: http://localhost:5000/api/health
+
+---
+
+## 📡 API Documentation
+
+### **Base URL**: `http://localhost:5000/api`
+
+### **Endpoints**
+
+#### **1. Health Check**
+```http
+GET /api/health
+```
+
+**Response**:
+```json
+{
+  "success": true,
+  "message": "ANR PVT LTD API is running",
+  "timestamp": "2026-02-13T14:00:00.000Z"
+}
+```
+
+---
+
+#### **2. Contact Form**
+```http
+POST /api/contact
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "details": "Project inquiry message..."
+}
+```
+
+**Features**:
+- ✅ Sends email to admin
+- ✅ Sends auto-reply to user
+- ✅ Input validation
+- ✅ Rate limiting
+
+---
+
+#### **3. Job Application**
+```http
+POST /api/careers/apply
+Content-Type: multipart/form-data
+
+{
+  "name": "Jane Smith",
+  "email": "jane@example.com",
+  "phone": "+91 1234567890",
+  "jobTitle": "Senior Full Stack Developer",
+  "coverLetter": "I am interested in...",
+  "resume": [file]  // PDF/DOC/DOCX, max 5MB
+}
+```
+
+**Features**:
+- ✅ File upload (resume)
+- ✅ Email with resume attachment to admin
+- ✅ Confirmation email to applicant
+- ✅ File type validation (PDF, DOC, DOCX)
+- ✅ File size limit (5MB)
+
+---
+
+#### **4. Newsletter Subscription**
+```http
+POST /api/newsletter/subscribe
+Content-Type: application/json
+
+{
+  "email": "subscriber@example.com"
+}
+```
+
+**Features**:
+- ✅ Welcome email to subscriber
+- ✅ Notification to admin
+- ✅ Email validation
+
+---
+
+For detailed API documentation, see [backend/README.md](backend/README.md)
+
+---
+
+## 🏗️ Deployment
+
+### **Frontend Deployment (Vercel)**
+
+```bash
+cd frontend
+npm run build
+vercel --prod
+```
+
+### **Backend Deployment**
+
+#### **Option 1: Render**
+1. Push to GitHub
+2. Connect repository to Render
+3. Add environment variables
+4. Deploy
+
+#### **Option 2: Heroku**
+```bash
+cd backend
+heroku create anr-backend
+heroku config:set EMAIL_USER=your-email@gmail.com
+heroku config:set EMAIL_PASSWORD=your-app-password
+git push heroku main
+```
+
+#### **Option 3: DigitalOcean/AWS**
+- Use PM2 for process management
+- Setup Nginx as reverse proxy
+- Configure SSL with Let's Encrypt
+
+---
+
+## 📧 Email Configuration
+
+See **[EMAIL_SETUP.md](EMAIL_SETUP.md)** for detailed instructions on:
+
+1. Enabling Gmail 2-Factor Authentication
+2. Generating App Password
+3. Configuring backend/.env
+4. Testing email functionality
+5. Alternative email services (SendGrid, Mailgun)
+
+**Quick Setup**:
+```bash
+# 1. Get Gmail App Password from:
+# https://myaccount.google.com/apppasswords
+
+# 2. Update backend/.env:
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASSWORD=abcd efgh ijkl mnop
+ADMIN_EMAIL=info@anrpvtltd.com
+
+# 3. Restart backend server
+cd backend
+npm run dev
+```
+
+---
+
+## 🔒 Security
+
+- ✅ Helmet.js for HTTP headers security
+- ✅ CORS configuration for frontend
+- ✅ Rate limiting (100 req/15min per IP)
+- ✅ Input validation and sanitization
+- ✅ File upload restrictions
+- ✅ Environment variables for secrets
+
+---
+
+## 🧪 Testing
+
+### **Test Backend APIs**:
+```bash
+# Health Check
+curl http://localhost:5000/api/health
+
+# Contact Form
+curl -X POST http://localhost:5000/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test","email":"test@example.com","details":"Test message"}'
+```
+
+### **Frontend Testing**:
+1. Fill out contact form
+2. Submit job application with resume
+3. Subscribe to newsletter
+4. Check email inbox (including spam folder)
+
+---
+
+## 📝 Available Scripts
+
+### **Frontend** (`frontend/`)
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+
+### **Backend** (`backend/`)
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start with nodemon (auto-restart) |
+| `npm start` | Start production server |
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! Please follow these steps:
-
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Commit your changes**: `git commit -m 'Add amazing feature'`
-4. **Push to branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
-
-### **Code Standards**
-
-- Follow existing code style
-- Run `npm run lint` before committing
-- Write meaningful commit messages
-- Test your changes thoroughly
-
----
-
-## 🐛 Troubleshooting
-
-### **Common Issues**
-
-**Issue: `npm install` fails**
-```bash
-# Clear npm cache and try again
-npm cache clean --force
-npm install
-```
-
-**Issue: Port 5173 already in use**
-```bash
-# Kill the process or use a different port
-npm run dev -- --port 3000
-```
-
-**Issue: Build fails**
-```bash
-# Delete node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-npm run build
-```
-
----
-
-## 📞 Support
-
-For support, email us at:
-- **General Inquiries**: info@anrpvtltd.com
-- **Technical Support**: support@anrpvtltd.com
-- **Careers**: careers@anrpvtltd.com
+1. Fork the repository
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'Add amazing feature'`
+4. Push to branch: `git push origin feature/amazing-feature`
+5. Open Pull Request
 
 ---
 
@@ -350,17 +422,13 @@ For support, email us at:
 
 Copyright © 2026 ANR PVT LTD. All rights reserved.
 
-This is proprietary software. Unauthorized copying, distribution, or modification is strictly prohibited.
-
 ---
 
 ## 👥 Team
 
 Built with ❤️ by the ANR PVT LTD Development Team
 
-**Company Website**: [www.anrpvtltd.com](#)  
-**GitHub**: [@anrpvtltd](https://github.com/anrpvtltd)  
-**LinkedIn**: [ANR PVT LTD](#)
+**GitHub**: [@anrpvtltd](https://github.com/anrpvtltd)
 
 ---
 
@@ -368,6 +436,6 @@ Built with ❤️ by the ANR PVT LTD Development Team
 
 **⭐ Star this repo if you find it helpful!**
 
-Made with React + Vite • Deployed on [Platform Name]
+Full-Stack: React + Vite + Express + Nodemailer
 
 </div>
