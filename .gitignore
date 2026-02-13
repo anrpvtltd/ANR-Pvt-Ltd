@@ -63,7 +63,7 @@ Desktop.ini
 id_rsa
 id_ed25519
 
-# Documentation (we'll create these)
-# Remove these lines after creating docs
-# confirmation.md
-# remaining.md
+# Backend - Uploaded files (resumes, etc.)
+backend/src/uploads/*
+!backend/src/uploads/.gitkeep
+

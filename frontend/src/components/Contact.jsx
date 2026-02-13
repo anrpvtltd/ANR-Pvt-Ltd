@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Contact.css';
+import { submitContactForm } from '../services/api.service';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -8,18 +9,39 @@ const Contact = () => {
         details: ''
     });
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+
     const handleChange = (e) => {
         setFormData({
             ...formData,
             [e.target.name]: e.target.value
         });
+        // Clear status when user starts typing
+        if (submitStatus) setSubmitStatus(null);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Handle form submission logic here
-        console.log('Form submitted:', formData);
-        alert('Thank you! We will get back to you soon.');
+        setIsSubmitting(true);
+        setSubmitStatus(null);
+
+        try {
+            const response = await submitContactForm(formData);
+            console.log('✅ Contact form submitted:', response);
+
+            setSubmitStatus('success');
+            // Reset form
+            setFormData({ name: '', email: '', details: '' });
+
+            // Clear success message after 5 seconds
+            setTimeout(() => setSubmitStatus(null), 5000);
+        } catch (error) {
+            console.error('❌ Contact form error:', error);
+            setSubmitStatus('error');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -45,7 +67,7 @@ const Contact = () => {
                                 <span className="icon">📧</span>
                                 <div className="details">
                                     <span className="label">Email Us</span>
-                                    <a href="mailto:info@anr.com" className="value">info@anrpvtltd.com</a>
+                                    <a href="mailto:info@anrpvtltd.com" className="value">info@anrpvtltd.com</a>
                                 </div>
                             </div>
                             <div className="info-item">
@@ -109,8 +131,42 @@ const Contact = () => {
                                 required
                             ></textarea>
                         </div>
-                        <button type="submit" className="btn btn-primary submit-btn">
-                            Send Message
+
+                        {/* Status Messages */}
+                        {submitStatus === 'success' && (
+                            <div style={{
+                                padding: '12px',
+                                background: 'rgba(34, 197, 94, 0.1)',
+                                border: '1px solid rgba(34, 197, 94, 0.3)',
+                                borderRadius: '8px',
+                                color: '#22c55e',
+                                marginBottom: '1rem',
+                                textAlign: 'center'
+                            }}>
+                                ✅ Thank you! Your message has been sent successfully. We'll get back to you soon!
+                            </div>
+                        )}
+
+                        {submitStatus === 'error' && (
+                            <div style={{
+                                padding: '12px',
+                                background: 'rgba(239, 68, 68, 0.1)',
+                                border: '1px solid rgba(239, 68, 68, 0.3)',
+                                borderRadius: '8px',
+                                color: '#ef4444',
+                                marginBottom: '1rem',
+                                textAlign: 'center'
+                            }}>
+                                ❌ Failed to send message. Please try again or email us directly.
+                            </div>
+                        )}
+
+                        <button
+                            type="submit"
+                            className="btn btn-primary submit-btn"
+                            disabled={isSubmitting}
+                        >
+                            {isSubmitting ? 'Sending...' : 'Send Message'}
                         </button>
                     </form>
                 </div>

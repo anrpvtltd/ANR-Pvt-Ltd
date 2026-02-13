@@ -1,0 +1,2 @@
+# This file ensures the uploads directory is tracked by Git
+# Uploaded files (resumes) will be ignored, but this folder structure will be maintained

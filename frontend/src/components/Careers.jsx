@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Careers.css';
+import { submitJobApplication } from '../services/api.service';
 
 const jobs = [
     {
@@ -36,18 +37,24 @@ const Careers = () => {
     const [applicationData, setApplicationData] = useState({
         name: '',
         email: '',
+        phone: '',
         resume: null,
         coverLetter: ''
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState(null);
 
     const handleApplyClick = (job) => {
         setSelectedJob(job);
+        setSubmitStatus(null);
         // Prevent background scrolling when modal is open
         document.body.style.overflow = 'hidden';
     };
 
     const handleCloseModal = () => {
         setSelectedJob(null);
+        setSubmitStatus(null);
+        setApplicationData({ name: '', email: '', phone: '', resume: null, coverLetter: '' });
         document.body.style.overflow = 'unset';
     };
 
@@ -57,20 +64,40 @@ const Careers = () => {
             ...applicationData,
             [name]: files ? files[0] : value
         });
+        if (submitStatus) setSubmitStatus(null);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Here you would typically send the data to a backend
-        console.log('Application Submitted:', {
-            jobId: selectedJob.id,
-            jobTitle: selectedJob.title,
-            ...applicationData
-        });
+        setIsSubmitting(true);
+        setSubmitStatus(null);
 
-        alert(`Application for ${selectedJob.title} submitted successfully!`);
-        handleCloseModal();
-        setApplicationData({ name: '', email: '', resume: null, coverLetter: '' });
+        try {
+            // Create FormData for file upload
+            const formData = new FormData();
+            formData.append('name', applicationData.name);
+            formData.append('email', applicationData.email);
+            formData.append('phone', applicationData.phone);
+            formData.append('jobTitle', selectedJob.title);
+            formData.append('coverLetter', applicationData.coverLetter);
+            formData.append('resume', applicationData.resume);
+
+            const response = await submitJobApplication(formData);
+            console.log('✅ Job application submitted:', response);
+
+            setSubmitStatus('success');
+
+            // Close modal after 2 seconds
+            setTimeout(() => {
+                handleCloseModal();
+            }, 2000);
+
+        } catch (error) {
+            console.error('❌ Job application error:', error);
+            setSubmitStatus('error');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -151,6 +178,18 @@ const Careers = () => {
                             </div>
 
                             <div className="form-group">
+                                <label>Phone Number</label>
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    required
+                                    value={applicationData.phone}
+                                    onChange={handleInputChange}
+                                    placeholder="+91 1234567890"
+                                />
+                            </div>
+
+                            <div className="form-group">
                                 <label>Upload Resume (PDF/DOC)</label>
                                 <div className="file-upload-wrapper">
                                     <input
@@ -178,8 +217,41 @@ const Careers = () => {
                                 ></textarea>
                             </div>
 
-                            <button type="submit" className="btn btn-primary submit-app-btn">
-                                Submit Application
+                            {/* Status Messages */}
+                            {submitStatus === 'success' && (
+                                <div style={{
+                                    padding: '12px',
+                                    background: 'rgba(34, 197, 94, 0.1)',
+                                    border: '1px solid rgba(34, 197, 94, 0.3)',
+                                    borderRadius: '8px',
+                                    color: '#22c55e',
+                                    marginBottom: '1rem',
+                                    textAlign: 'center'
+                                }}>
+                                    ✅ Application submitted successfully! We'll review your profile and get back to you.
+                                </div>
+                            )}
+
+                            {submitStatus === 'error' && (
+                                <div style={{
+                                    padding: '12px',
+                                    background: 'rgba(239, 68, 68, 0.1)',
+                                    border: '1px solid rgba(239, 68, 68, 0.3)',
+                                    borderRadius: '8px',
+                                    color: '#ef4444',
+                                    marginBottom: '1rem',
+                                    textAlign: 'center'
+                                }}>
+                                    ❌ Failed to submit application. Please try again.
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                className="btn btn-primary submit-app-btn"
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? 'Submitting...' : 'Submit Application'}
                             </button>
                         </form>
                     </div>
