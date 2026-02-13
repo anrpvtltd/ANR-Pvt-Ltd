@@ -1,0 +1,92 @@
+.process-section {
+    background-color: var(--bg-color);
+    position: relative;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+    margin-top: 4rem;
+}
+
+.process-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    position: absolute;
+    top: -30px;
+    right: 20px;
+    z-index: 0;
+    line-height: 1;
+}
+
+.step-content {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.process-step:hover .step-content {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+}
+
+.step-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.step-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Connector Line */
+.step-connector {
+    position: absolute;
+    top: 50%;
+    right: -1rem;
+    width: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--border-color), transparent);
+    z-index: 0;
+    display: none;
+    /* Hidden by default, enable if layout allows */
+}
+
+@media (max-width: 968px) {
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 580px) {
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+}
